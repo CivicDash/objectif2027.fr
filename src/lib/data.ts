@@ -50,6 +50,7 @@ export interface CandidatIndex {
     nom_complet: string;
     slogan?: string | null;
     photo?: Photo | null;
+    civilite?: string | null;
     parti_soutien: string | null;
     nuance: string | null;
     couleur_hex: string | null;
@@ -71,6 +72,7 @@ export const CANDIDATS: CandidatIndex[] = (candidatsIndex as CandidatIndex[]).ma
     ...c,
     slogan: CANDIDATS_DETAIL[c.slug]?.slogan ?? null,
     photo: CANDIDATS_DETAIL[c.slug]?.photo ?? null,
+    civilite: CANDIDATS_DETAIL[c.slug]?.civilite ?? null,
 }));
 export const COMPARATEUR = comparateur as Record<string, Record<string, any[]>>;
 
@@ -79,8 +81,14 @@ const LIBELLE_STATUT_CANDIDATURE: Record<string, string> = {
     parrainages_valides: '500 parrainages validés', retire: 'Retiré',
     elimine_t1: 'Éliminé au 1er tour', battu_primaire: 'Battu à la primaire',
 };
-export function libelleStatutCandidature(statut: string): string {
-    return LIBELLE_STATUT_CANDIDATURE[statut] ?? statut;
+// Accord au féminin pour une candidate : « Retirée », « Battue à la primaire »…
+const LIBELLE_STATUT_CANDIDATURE_F: Record<string, string> = {
+    declare: 'Déclarée', pressenti: 'Pressentie', investi: 'Investie',
+    parrainages_valides: '500 parrainages validés', retire: 'Retirée',
+    elimine_t1: 'Éliminée au 1er tour', battu_primaire: 'Battue à la primaire',
+};
+export function libelleStatutCandidature(statut: string, feminin = false): string {
+    return (feminin ? LIBELLE_STATUT_CANDIDATURE_F : LIBELLE_STATUT_CANDIDATURE)[statut] ?? statut;
 }
 
 // Qui n'est plus en lice n'a plus de parrainages « en cours » : le badge disparaît et le

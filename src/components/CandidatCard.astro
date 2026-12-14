@@ -1,6 +1,6 @@
 ---
 import type { CandidatIndex } from '@/lib/data';
-import { badgeParrainages, libelleStatutCandidature } from '@/lib/data';
+import { badgeParrainages, estCandidate, libelleStatutCandidature } from '@/lib/data';
 
 export interface Props {
     candidat: CandidatIndex;
@@ -48,7 +48,7 @@ const part = total > 0 ? Math.round((exprimes / total) * 100) : 0;
     </div>
 
     <div class="badges">
-        <span class="badge badge-statut">{libelleStatutCandidature(c.statut_candidature)}</span>
+        <span class="badge badge-statut">{libelleStatutCandidature(c.statut_candidature, estCandidate(c))}</span>
         {parrainages && (
             <span class:list={['badge', parrainages.ton === 'vert' ? 'badge-vert' : 'badge-ambre']}>
                 {parrainages.texte}
